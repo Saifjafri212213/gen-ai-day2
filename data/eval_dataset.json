@@ -1,0 +1,92 @@
+[
+  {
+    "id": "q01",
+    "question": "Where is Novatech Solutions headquartered and when did the manual take effect?",
+    "expected_page": 1,
+    "expected_snippets": ["Bengaluru, Karnataka, India", "1 January 2026"]
+  },
+  {
+    "id": "q02",
+    "question": "What are the standard working hours and when is an employee marked late?",
+    "expected_page": 2,
+    "expected_snippets": ["9:30 AM to 6:30 PM", "10:00 AM"]
+  },
+  {
+    "id": "q03",
+    "question": "How many PL days are available?",
+    "expected_page": 2,
+    "expected_snippets": ["18 days"]
+  },
+  {
+    "id": "q04",
+    "question": "How many days can PL be carried forward?",
+    "expected_page": 2,
+    "expected_snippets": ["30 days"]
+  },
+  {
+    "id": "q05",
+    "question": "When is a medical certificate required for Sick Leave?",
+    "expected_page": 2,
+    "expected_snippets": ["two consecutive days", "medical certificate"]
+  },
+  {
+    "id": "q06",
+    "question": "What is the maximum probation period for senior managers?",
+    "expected_page": 2,
+    "expected_snippets": ["12 months"]
+  },
+  {
+    "id": "q07",
+    "question": "Within how many working days must payroll discrepancies be reported to HR?",
+    "expected_page": 3,
+    "expected_snippets": ["7 working days"]
+  },
+  {
+    "id": "q08",
+    "question": "What is the medical coverage amount?",
+    "expected_page": 3,
+    "expected_snippets": ["5,00,000"]
+  },
+  {
+    "id": "q09",
+    "question": "What is the annual insurance premium?",
+    "expected_page": 3,
+    "expected_snippets": ["12,000"]
+  },
+  {
+    "id": "q10",
+    "question": "How long is maternity leave and paternity leave?",
+    "expected_page": 3,
+    "expected_snippets": ["26 weeks", "15 calendar days"]
+  },
+  {
+    "id": "q11",
+    "question": "How many WFH days are allowed?",
+    "expected_page": 3,
+    "expected_snippets": ["8 work-from-home days"]
+  },
+  {
+    "id": "q12",
+    "question": "What is the maximum domestic hotel reimbursement and claim deadline?",
+    "expected_page": 4,
+    "expected_snippets": ["4,000/night", "15 days"]
+  },
+  {
+    "id": "q13",
+    "question": "What is the standard notice period?",
+    "expected_page": 4,
+    "expected_snippets": ["60 days"]
+  },
+  {
+    "id": "q14",
+    "question": "What is the notice period for senior management positions and final settlement timeline?",
+    "expected_page": 4,
+    "expected_snippets": ["90 days", "30 days"]
+  },
+  {
+    "id": "q15",
+    "question": "How quickly must HR acknowledge and investigate employee grievances?",
+    "expected_page": 4,
+    "expected_snippets": ["2 working days", "10 working days"]
+  }
+]

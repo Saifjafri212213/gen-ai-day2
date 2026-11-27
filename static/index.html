@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socratic Tutor Chatbot</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Tutor settings">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">ST</div>
+        <div>
+          <h1>Socratic Tutor</h1>
+          <p class="muted">Learn step-by-step with Gemini</p>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <label for="subject-input">Topic or Subject</label>
+        <input
+          id="subject-input"
+          type="text"
+          value="Any Topic"
+          placeholder="e.g., Python recursion, Linear algebra"
+          autocomplete="off"
+        />
+        <div class="chip-row" aria-label="Sample topics">
+          <button type="button" class="chip topic-chip" data-topic="Python Basics">Python</button>
+          <button type="button" class="chip topic-chip" data-topic="LLMs and RAG">LLMs &amp; RAG</button>
+          <button type="button" class="chip topic-chip" data-topic="Calculus Derivatives">Calculus</button>
+          <button type="button" class="chip topic-chip" data-topic="SQL Joins">SQL</button>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <label for="level-select">Skill Level</label>
+        <select id="level-select">
+          <option value="Beginner" selected>Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div class="panel-group">
+        <label for="mode-select">Tutor Style</label>
+        <select id="mode-select">
+          <option value="socratic" selected>Socratic (Hints &amp; Questions)</option>
+          <option value="explain_quiz">Explain + Mini-Quiz</option>
+          <option value="practice">Practice Coach</option>
+        </select>
+      </div>
+
+      <div class="panel-group">
+        <label for="model-select">Gemini Model</label>
+        <select id="model-select">
+          <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen</option>
+          <option value="gemini-4-argon">gemini-4-argon</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="demo-offline">demo-offline (No API key needed)</option>
+        </select>
+      </div>
+
+      <div class="panel-group">
+        <div class="label-row">
+          <label for="api-key-input">Gemini API Key</label>
+          <span id="key-status" class="status-pill status-warn">Checking...</span>
+        </div>
+        <input
+          id="api-key-input"
+          type="password"
+          placeholder="Optional if set in .env"
+          autocomplete="off"
+        />
+        <p class="hint">Stored in this tab only, or set <code>GEMINI_API_KEY</code> in <code>DAY 2/.env</code>.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="reset-btn" type="button" class="btn-secondary">New Session</button>
+      </div>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <button id="toggle-sidebar-btn" type="button" class="btn-icon" aria-label="Toggle settings">
+          Settings
+        </button>
+        <div class="session-summary">
+          <span id="active-topic-label" class="pill">Topic: Any Topic</span>
+          <span id="active-level-label" class="pill">Beginner</span>
+          <span id="active-mode-label" class="pill">Socratic</span>
+        </div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="welcome-card" id="welcome-card">
+          <h2>What would you like to learn today?</h2>
+          <p>
+            Ask any question, paste a problem you are stuck on, or pick a prompt below.
+            I will guide you with hints, intuition, and quick checks rather than just dumping the answer.
+          </p>
+          <div class="starter-grid">
+            <button type="button" class="starter-btn" data-prompt="Teach me how Python dictionaries work, starting from the basics.">
+              Teach me Python dictionaries from scratch
+            </button>
+            <button type="button" class="starter-btn" data-prompt="I'm confused about how attention works in Transformers. Walk me through it step by step.">
+              Walk me through Transformer attention
+            </button>
+            <button type="button" class="starter-btn" data-prompt="Help me solve 2x + 5 = 17 by giving me the first hint, not the final answer.">
+              Guide me through solving 2x + 5 = 17
+            </button>
+            <button type="button" class="starter-btn" data-prompt="Quiz me with 3 short questions to test my understanding of SQL INNER vs LEFT JOIN.">
+              Quiz me on SQL INNER vs LEFT JOIN
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="quick-actions" aria-label="Quick tutor actions">
+          <button type="button" class="chip action-chip" data-prompt="Give me a small hint for the next step.">Give me a hint</button>
+          <button type="button" class="chip action-chip" data-prompt="Quiz me on what we just covered.">Quiz me</button>
+          <button type="button" class="chip action-chip" data-prompt="Can you explain that even more simply with an analogy?">Explain simpler</button>
+          <button type="button" class="chip action-chip" data-prompt="Show me a concrete example.">Show an example</button>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <textarea
+            id="message-input"
+            rows="2"
+            placeholder="Ask a question or type your attempt... (Enter to send, Shift+Enter for new line)"
+            aria-label="Message to tutor"
+          ></textarea>
+          <button id="send-btn" type="submit" class="btn-primary">Send</button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
